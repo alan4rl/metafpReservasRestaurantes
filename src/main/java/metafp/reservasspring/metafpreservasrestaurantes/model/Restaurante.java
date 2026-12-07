@@ -20,6 +20,10 @@ public class Restaurante {
     @Column(name = "tipo_comida", length = 50)
     private String tipoComida;
 
+    // Aladimos el apartado de comensales actuales
+    @Column(name = "comensales_actuales", nullable = false)
+    private Integer comensalesActuales = 0;
+
     public Restaurante() {
     }
 
@@ -27,6 +31,7 @@ public class Restaurante {
         this.nombre = nombre;
         this.capacidad = capacidad;
         this.tipoComida = tipoComida;
+        this.comensalesActuales = 0; // Se inicializa a 0 siempre
     }
 
     public UUID getId() { return id; }
@@ -40,4 +45,8 @@ public class Restaurante {
 
     public String getTipoComida() { return tipoComida; }
     public void setTipoComida(String tipoComida) { this.tipoComida = tipoComida; }
+
+    // Getters y Setters del nuevo campo
+    public Integer getComensalesActuales() { return comensalesActuales; }
+    public void setComensalesActuales(Integer comensalesActuales) { this.comensalesActuales = comensalesActuales; }
 }
