@@ -21,6 +21,7 @@ public class RestauranteController {
     // Crear un restaurante
     @PostMapping
     public ResponseEntity<Restaurante> crearRestaurante(@RequestBody Restaurante restaurante) {
+        restaurante.setComensalesActuales(0);
         Restaurante nuevoRestaurante = restauranteRepository.save(restaurante);
         return new ResponseEntity<>(nuevoRestaurante, HttpStatus.CREATED);
     }
