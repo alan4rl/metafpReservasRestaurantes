@@ -20,8 +20,8 @@ public class Restaurante {
     @Column(name = "tipo_comida", length = 50)
     private String tipoComida;
 
-    // Aladimos el apartado de comensales actuales
-    @Column(name = "comensales_actuales", nullable = false)
+    // Añadimos el apartado de comensales actuales
+    @Column(name = "comensales_actuales", nullable = false, columnDefinition = "integer default 0")
     private Integer comensalesActuales = 0;
 
     public Restaurante() {
